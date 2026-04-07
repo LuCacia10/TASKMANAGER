@@ -1,0 +1,22 @@
+<div class="notification-wrapper">
+    <button class="notification-btn" (click)="toggleDropdown()">
+        <span class="bell-icon">🔔</span>
+        <span class="badge" *ngIf="unreadCount > 0">{{unreadCount}}</span>
+    </button>
+
+    <div class="dropdown-menu glass-container animate-fade-in" *ngIf="isOpen">
+        <div class="dropdown-header">
+            <h4>Notifications</h4>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item" *ngFor="let notif of notifications" [class.unread]="!notif.readStatus"
+                (click)="markAsRead(notif._id, $event)">
+                <div class="notif-content">{{notif.message}}</div>
+                <div class="notif-time">{{notif.createdAt | date:'short'}}</div>
+            </div>
+            <div *ngIf="notifications.length === 0" class="empty-state">
+                Aucune notification
+            </div>
+        </div>
+    </div>
+</div>

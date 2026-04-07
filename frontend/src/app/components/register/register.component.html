@@ -1,0 +1,53 @@
+<div class="auth-wrapper flex-center">
+    <div class="glass-container auth-card animate-fade-in">
+        <div class="auth-header">
+            <h2>Créer un compte</h2>
+            <p>Rejoignez-nous pour gérer vos tâches efficacement</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" formControlName="username" class="input-glass"
+                    [ngClass]="{ 'is-invalid': submitted && f['username'].errors }" />
+                <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+                    <div *ngIf="f['username'].errors['required']">Le nom d'utilisateur est requis</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" formControlName="email" class="input-glass"
+                    [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" />
+                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                    <div *ngIf="f['email'].errors['required']">L'e-mail est requis</div>
+                    <div *ngIf="f['email'].errors['email']">L'e-mail doit être une adresse valide</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" formControlName="password" class="input-glass"
+                    [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" />
+                <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                    <div *ngIf="f['password'].errors['required']">Le mot de passe est requis</div>
+                    <div *ngIf="f['password'].errors['minlength']">Le mot de passe doit comporter au moins 6 caractères
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="error" class="error-message">
+                {{error}}
+            </div>
+
+            <button [disabled]="loading" class="btn-primary auth-btn">
+                <span *ngIf="loading" class="spinner"></span>
+                <span *ngIf="!loading">S'inscrire</span>
+            </button>
+
+            <div class="auth-footer">
+                <p>Vous avez déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+            </div>
+        </form>
+    </div>
+</div>

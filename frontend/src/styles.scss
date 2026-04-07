@@ -1,0 +1,117 @@
+@import './assets/styles/variables';
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    font-family: $font-family;
+    background-color: $bg-color;
+    color: $text-main;
+    overflow-x: hidden;
+    @include scrollbar;
+}
+
+// Typography basics
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: $text-main;
+}
+
+p {
+    color: $text-muted;
+    line-height: 1.5;
+}
+
+a {
+    color: $primary-color;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: $primary-hover;
+    }
+}
+
+// Utility classes
+.glass-container {
+    @include glass-panel;
+}
+
+.btn-primary {
+    @include button-primary;
+}
+
+.input-glass {
+    @include input-glass;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Animations
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+// Skeleton Loading
+@keyframes pulseGlow {
+    0% {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+
+    50% {
+        background-color: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    100% {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.skeleton {
+    animation: pulseGlow 1.5s infinite ease-in-out;
+    border-radius: 12px;
+}
+
+.skeleton-text {
+    height: 1rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    animation: pulseGlow 1.5s infinite ease-in-out;
+}

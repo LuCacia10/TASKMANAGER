@@ -1,0 +1,130 @@
+<div class="board-wrapper">
+    <!-- Top Navigation -->
+    <nav class="glass-nav flex-between">
+        <div class="flex-center">
+            <a routerLink="/" class="back-link">← Tableau de bord</a>
+            <h2 class="board-title ml-2">{{board?.title || 'Chargement...'}}</h2>
+        </div>
+        <div class="board-members">
+            <app-notification-dropdown></app-notification-dropdown>
+            <span class="member-badge" *ngFor="let member of board?.members" [title]="member.email">
+                {{member.username.charAt(0).toUpperCase()}}
+            </span>
+            <button class="btn-icon" title="Ajouter un membre" (click)="openAddMemberModal()">+</button>
+        </div>
+    </nav>
+
+    <!-- Board Canvas -->
+    <main class="board-canvas">
+        <div class="lists-container">
+
+            <!-- Skeleton Loading State -->
+            <ng-container *ngIf="loading">
+                <div class="list-wrapper" *ngFor="let i of [1,2,3]">
+                    <div class="glass-list skeleton" style="min-height: 300px; padding: 1rem;">
+                        <div class="skeleton-text" style="width: 60%; height: 1.5rem; margin-bottom: 1.5rem;"></div>
+                        <div class="skeleton"
+                            style="height: 80px; width: 100%; margin-bottom: 0.8rem; border-radius: 8px;"></div>
+                        <div class="skeleton"
+                            style="height: 80px; width: 100%; margin-bottom: 0.8rem; border-radius: 8px;"></div>
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Actual Lists -->
+            <ng-container *ngIf="!loading">
+                <div class="list-wrapper animate-fade-in" *ngFor="let list of lists">
+                    <div class="glass-list">
+                        <div class="list-header flex-between">
+                            <h3 class="list-title">{{list.title}}</h3>
+                            <button class="btn-icon">⋯</button>
+                        </div>
+
+                        <div class="list-tasks">
+                            <div class="glass-task" *ngFor="let task of tasksByList[list._id]"
+                                (click)="openTaskDialog(task)">
+                                <div class="task-title">{{task.title}}</div>
+                                <div class="task-meta" *ngIf="task.assignees?.length || task.dueDate">
+                                    <span class="meta-icon" *ngIf="task.dueDate">⏱️</span>
+                                    <span class="meta-icon" *ngIf="task.assignees?.length">👥
+                                        {{task.assignees.length}}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add Task Area -->
+                        <div class="add-task-container">
+                            <div *ngIf="addingTaskToListId !== list._id" class="add-task-btn"
+                                (click)="initAddTask(list._id)">
+                                <span>+ Ajouter une carte</span>
+                            </div>
+
+                            <div *ngIf="addingTaskToListId === list._id" class="add-task-form">
+                                <textarea class="input-glass" [(ngModel)]="newTaskTitle"
+                                    placeholder="Saisissez un titre pour cette carte..." autofocus></textarea>
+                                <div class="flex-between mt-1">
+                                    <button class="btn-primary" (click)="createTask(list._id)">Ajouter</button>
+                                    <button class="btn-icon" (click)="addingTaskToListId = null">✕</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div> <!-- End List -->
+
+                <!-- Add New List -->
+                <div class="list-wrapper">
+                    <div *ngIf="!showAddList" class="add-list-btn glass-container" (click)="showAddList = true">
+                        <span>+ Ajouter une autre liste</span>
+                    </div>
+
+                    <div *ngIf="showAddList" class="add-list-form glass-container">
+                        <input type="text" class="input-glass" [(ngModel)]="newListTitle"
+                            placeholder="Saisissez le titre de la liste...">
+                        <div class="flex-between mt-1">
+                            <button class="btn-primary" (click)="createList()">Ajouter la liste</button>
+                            <button class="btn-icon" (click)="showAddList = false">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+
+        </div>
+    </main>
+
+    <!-- Task Detail Dialog -->
+    <app-task-dialog *ngIf="showTaskDialog && selectedTask" [task]="selectedTask" [boardMembers]="board.members"
+        (close)="closeTaskDialog()" (taskUpdated)="onTaskUpdated($event)">
+    </app-task-dialog>
+
+    <!-- Add Member Modal -->
+    <div *ngIf="showAddMemberModal" class="modal-backdrop flex-center">
+        <div class="glass-container modal-content animate-fade-in">
+            <h3>Ajouter un membre</h3>
+            <p>Recherchez un utilisateur par email ou nom :</p>
+            <div class="autocomplete-wrapper">
+                <input type="text" class="input-glass mt-1" [ngModel]="searchQuery"
+                    (ngModelChange)="onSearchChange($event)" placeholder="Rechercher...">
+
+                <div class="autocomplete-dropdown glass-container" *ngIf="searchResults.length > 0">
+                    <div class="autocomplete-item" *ngFor="let user of searchResults" (click)="selectUser(user)">
+                        <div class="user-avatar">{{user.username.charAt(0).toUpperCase()}}</div>
+                        <div class="user-info">
+                            <span class="user-name">{{user.username}}</span>
+                            <span class="user-email">{{user.email}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="addMemberError" class="error-text text-danger mt-1" style="color: #ff6b6b; font-size: 0.9rem;">
+                {{ addMemberError }}
+            </div>
+            <div class="modal-actions flex-between mt-2">
+                <button class="btn-secondary" (click)="closeAddMemberModal()">Annuler</button>
+                <button class="btn-primary" (click)="addMember()">Ajouter</button>
+            </div>
+        </div>
+    </div>
+
+</div>

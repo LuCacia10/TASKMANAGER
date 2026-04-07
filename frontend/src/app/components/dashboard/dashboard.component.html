@@ -1,0 +1,52 @@
+<div class="dashboard-wrapper">
+    <nav class="glass-nav flex-between">
+        <div class="logo">
+            <h1>TaskFlow</h1>
+        </div>
+        <div class="user-menu flex-center">
+            <app-notification-dropdown></app-notification-dropdown>
+            <span class="welcome-text">Bienvenue, {{user?.username}}</span>
+            <button class="btn-primary logout-btn" (click)="logout()">Déconnexion</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+        <div class="header flex-between mb-2">
+            <h2>Vos tableaux</h2>
+            <button class="btn-primary" (click)="showCreateModal = true">+ Nouveau tableau</button>
+        </div>
+
+        <div *ngIf="loading" class="boards-grid">
+            <div class="glass-container board-card skeleton" style="height: 120px;" *ngFor="let i of [1,2,3]">
+                <div class="skeleton-text" style="width: 70%;"></div>
+                <div class="skeleton-text" style="width: 40%; margin-top: 1rem;"></div>
+            </div>
+        </div>
+
+        <div *ngIf="!loading && boards.length === 0" class="empty-state glass-container">
+            <h3>Aucun tableau</h3>
+            <p>Créez votre premier tableau pour commencer à gérer vos tâches.</p>
+            <button class="btn-primary mt-1" (click)="showCreateModal = true">Créer un tableau</button>
+        </div>
+
+        <div *ngIf="!loading && boards.length > 0" class="boards-grid">
+            <a *ngFor="let board of boards" [routerLink]="['/board', board._id]"
+                class="glass-container board-card animate-fade-in">
+                <h3>{{board.title}}</h3>
+                <p class="members">{{board.members.length}} membres</p>
+            </a>
+        </div>
+
+        <!-- Create Board Modal -->
+        <div *ngIf="showCreateModal" class="modal-backdrop flex-center">
+            <div class="glass-container modal-content animate-fade-in">
+                <h3>Créer un nouveau tableau</h3>
+                <input type="text" class="input-glass mt-1" placeholder="Titre du tableau" #boardTitle>
+                <div class="modal-actions flex-between mt-2">
+                    <button class="btn-secondary" (click)="showCreateModal = false">Annuler</button>
+                    <button class="btn-primary" (click)="createBoard(boardTitle.value)">Créer</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

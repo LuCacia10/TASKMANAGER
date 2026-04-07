@@ -1,0 +1,89 @@
+@import '../../../assets/styles/variables';
+
+.auth-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    padding: 1rem;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 40%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem 2rem;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: $text-muted;
+        font-size: 0.9rem;
+    }
+}
+
+.is-invalid {
+    border-color: rgba($danger-color, 0.5);
+
+    &:focus {
+        box-shadow: 0 0 0 2px rgba($danger-color, 0.2);
+    }
+}
+
+.invalid-feedback {
+    color: $danger-color;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.error-message {
+    color: $danger-color;
+    background: rgba($danger-color, 0.1);
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

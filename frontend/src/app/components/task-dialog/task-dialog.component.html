@@ -1,0 +1,70 @@
+<div class="modal-backdrop flex-center">
+    <div class="glass-container modal-content animate-fade-in" style="max-width: 600px; width: 90%;">
+
+        <div class="modal-header flex-between">
+            <input type="text" class="input-glass task-title-input" [(ngModel)]="editedTask.title"
+                placeholder="Titre de la tâche">
+            <button class="btn-icon" (click)="close.emit()">✕</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="main-col">
+                <div class="section">
+                    <h4>Description</h4>
+                    <textarea class="input-glass textarea-desc" [(ngModel)]="editedTask.description"
+                        placeholder="Ajouter une description plus détaillée..."></textarea>
+                </div>
+
+                <div class="section mt-2">
+                    <h4>Historique des activités</h4>
+                    <div class="history-list">
+                        <div class="history-item" *ngFor="let item of history">
+                            <span class="user-badge">{{item.userId?.username?.charAt(0) || 'U'}}</span>
+                            <div class="history-details">
+                                <span class="action-text"><strong>{{item.userId?.username}}</strong>
+                                    {{item.details}}</span>
+                                <span class="time">{{item.createdAt | date:'short'}}</span>
+                            </div>
+                        </div>
+                        <div *ngIf="!history.length" class="empty-history">Aucune activité pour le moment.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-col">
+                <div class="action-module">
+                    <h5>Membres</h5>
+                    <div class="members-list">
+                        <div class="member-item flex-between" *ngFor="let member of boardMembers"
+                            (click)="toggleAssignee(member._id)">
+                            <div class="flex-center">
+                                <span class="member-badge-sm">{{member.username.charAt(0).toUpperCase()}}</span>
+                                <span>{{member.username}}</span>
+                            </div>
+                            <span *ngIf="hasAssignee(member._id)">✓</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-module mt-1">
+                    <h5>Date d'échéance</h5>
+                    <input type="date" class="input-glass" [(ngModel)]="editedTask.dueDate">
+                </div>
+
+                <div class="action-module mt-1">
+                    <h5>Statut</h5>
+                    <select class="input-glass" [(ngModel)]="editedTask.status">
+                        <option value="Todo">À faire</option>
+                        <option value="InProgress">En cours</option>
+                        <option value="Done">Terminé</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer flex-end mt-2">
+            <button class="btn-primary" (click)="save()">Enregistrer les modifications</button>
+        </div>
+
+    </div>
+</div>
